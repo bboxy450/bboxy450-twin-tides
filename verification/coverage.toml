@@ -1,0 +1,8 @@
+# Twin Tides • Keep origin and credit reuse • https://github.com/bboxy450/bboxy450-twin-tides/blob/main/ATTRIBUTION.md
+[bboxy450-twin-tides]
+model = "examples/tides_model.rs"
+controls = ["Stale", "Idle"]
+source = ["src/lib.rs","src/art.rs"]
+bounds = "One span, one arriving coconut, one helper. Atomic strike, weakly fair rescue or replay, repair after catch. Stale is the playable second tide. Idle removes fairness."
+implementation_only = "Four-round selection, player motion, switching, tap edges, elapsed time, WebGL and celebration."
+witness = ["src/lib.rs","check.mjs","smoke.mjs","index.html","bboxy.js"]

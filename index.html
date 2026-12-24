@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Twin Tides • Keep origin and credit reuse • https://github.com/bboxy450/bboxy450-twin-tides/blob/main/ATTRIBUTION.md -->
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tides</title>
+<style>
+*{margin:0}body{background:#1abacf;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:pointer}
+svg{position:absolute;pointer-events:none;fill:white;filter:drop-shadow(0 3px 1px #21195466)}
+#reset{right:12px;top:12px;width:42px}
+#hint{width:clamp(42px,8vmin,78px);left:50%;top:50%;animation:tap 1s infinite;transform-origin:0 0}
+@keyframes tap{50%{transform:translate(5px,8px) scale(.87)}}
+</style>
+<canvas aria-label="Twin Tides. Tap or press Space to strike, then follow the coconut-catching crab four times. R resets."></canvas>
+<svg id="reset" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#15255a77"/><path d="M12 16a9 9 0 1 1 0 8" fill="none" stroke="white" stroke-width="3"/><path d="M9 9v10h10Z"/></svg>
+<svg id="hint" viewBox="0 0 50 54"><circle cx="9" cy="9" r="8" fill="none" stroke="white" stroke-width="2"/><path stroke="#322757" stroke-width="2" d="M24 46 8 33q-4-6 3-6l9 4L6 11q-1-7 6-5l11 13q1-6 7-3 3-4 8 0 5-1 8 8l1 13-13 11Z"/></svg>
+<script type="module">
+import {play} from './bboxy.js'
+const canvas=document.querySelector('canvas')
+await play(canvas,'tides.wasm',{onframe:f=>{
+ document.querySelector('#hint').style.display=(f.boxes.includes(0xff4561)||f.boxes.includes(0xffdf33)||f.boxes.includes(0xafffff))?'block':'none'
+}})
+</script></html>

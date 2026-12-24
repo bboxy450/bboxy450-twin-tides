@@ -1,0 +1,18 @@
+# Twin Tides • Keep origin and credit reuse • https://github.com/bboxy450/bboxy450-twin-tides/blob/main/ATTRIBUTION.md
+[package]
+name = "bboxy450-twin-tides"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license-file = "LICENSE"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dev-dependencies]
+bbt_yarn = { package = "bboxy450-yarn", version = "=0.2.0", default-features = false, features = ["macros","model"] }
+
+[profile.release]
+opt-level = "s"
+strip = true
+panic = "abort"
